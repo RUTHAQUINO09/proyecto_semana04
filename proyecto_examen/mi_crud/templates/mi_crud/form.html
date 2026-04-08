@@ -1,0 +1,13 @@
+<h1>{% if producto %}Editar{% else %}Crear{% endif %} Producto</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="nombre" placeholder="Nombre" value="{{ producto.nombre }}" required><br>
+    <textarea name="descripcion" placeholder="Descripción">{{ producto.descripcion }}</textarea><br>
+    <input type="file" name="imagen"><br>
+    <select name="categoria">
+        {% for c in categorias %}
+        <option value="{{ c.id }}" {% if producto.categoria.id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+        {% endfor %}
+    </select><br>
+    <button type="submit">Guardar</button>
+</form>

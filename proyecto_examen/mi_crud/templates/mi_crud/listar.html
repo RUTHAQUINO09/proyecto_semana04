@@ -1,0 +1,19 @@
+<h1>Mis Productos</h1>
+<a href="{% url 'crear' %}">Agregar Nuevo</a>
+<table border="1">
+    <tr>
+        <th>Nombre</th>
+        <th>Imagen</th>
+        <th>Acciones</th>
+    </tr>
+    {% for p in productos %}
+    <tr>
+        <td>{{ p.nombre }}</td>
+        <td>{% if p.imagen %}<img src="{{ p.imagen.url }}" width="100">{% endif %}</td>
+        <td>
+            <a href="{% url 'editar' p.id %}">Editar</a>
+            <a href="{% url 'eliminar' p.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
